@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Marta Zalesko</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --bordo: #800020; --tlo: #fcfcfc; --bialy: #ffffff; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: var(--tlo); }
+        
+        header { background: var(--bordo); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { margin: 0; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .social-link { 
+            display: inline-block; margin-top: 15px; color: white; text-decoration: none; 
+            border: 1px solid rgba(255,255,255,0.4); padding: 8px 20px; border-radius: 20px; 
+        }
+
+        /* Panel dodawania */
+        .admin-panel { 
+            max-width: 800px; margin: 20px auto; padding: 25px; 
+            background: #f4f4f4; border-radius: 12px; text-align: center;
+            border: 2px dashed #ccc;
+        }
+        input[type="file"] { margin: 10px 0; }
+        input[type="text"] { padding: 10px; border: 1px solid #ccc; border-radius: 5px; width: 60%; margin-bottom: 10px; }
+        .add-btn { padding: 12px 30px; background: var(--bordo); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Galeria */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .car-card { 
+            background: white; border-radius: 10px; overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid var(--bordo);
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .car-card:hover { transform: scale(1.02); }
+        
+        .car-image-container { height: 250px; background: #eee; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .car-image-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .car-info { padding: 15px; text-align: center; font-weight: bold; color: var(--bordo); }
+
+        /* --- LIGHTBOX (POWIĘKSZENIE) --- */
+        #lightbox {
+            display: none; position: fixed; z-index: 1000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); align-items: center; justify-content: center;
+        }
+        #lightbox img { max-width: 90%; max-height: 85%; border: 3px solid var(--bordo); background: white; }
+        #lightbox .close {
+            position: absolute; top: 20px; right: 30px; color: white;
+            font-size: 40px; font-weight: bold; cursor: pointer;
+        }
+
+        footer { background: #1a1a1a; color: white; padding: 40px; text-align: center; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Automotive Portfolio</h1>
+    <a href="https://www.instagram.com/meravix.23" target="_blank" class="social-link">
+        <i class="fab fa-instagram"></i> @meravix.23
+    </a>
+</header>
+
+<div class="admin-panel">
+    <h3>Dodaj zdjęcie z galerii</h3>
+    <input type="file" id="fileInput" accept="image/*"><br>
+    <input type="text" id="carName" placeholder="Nazwa auta"><br>
+    <button class="add-btn" onclick="processImage()">Dodaj zdjęcie</button>
+</div>
+
+<div class="container">
+    <div class="gallery" id="carGallery"></div>
+</div>
+
+<!-- ELEMENT POWIĘKSZENIA -->
+<div id="lightbox" onclick="this.style.display='none'">
+    <span class="close">&times;</span>
+    <img id="lightboxImg" src="">
+</div>
+
+<footer>
+    <p>Kontakt: <a href="mailto:marta.zalesko23@gmail.com" style="color:white">marta.zalesko23@gmail.com</a></p>
+</footer>
+
+<script>
+    // Funkcja dodawania zdjęcia
+    function processImage() {
+        const fileInput = document.getElementById('fileInput');
+        const carName = document.getElementById('carName').value || "Auto";
+        const gallery = document.getElementById('carGallery');
+
+        if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const card = document.createElement('div');
+                card.className = 'car-card';
+                // Dodajemy onclick, który otwiera lightbox
+                card.onclick = function() { openLightbox(e.target.result); };
+                card.innerHTML = `
+                    <div class="car-image-container">
+                        <img src="portfolio.zip">
+                    </div>
+                    <div class="car-info">${carName}</div>
+                `;
+                gallery.appendChild(card);
+                fileInput.value = "";
+                document.getElementById('carName').value = "";
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+    }
+
+    // Funkcja powiększania
+    function openLightbox(src) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
